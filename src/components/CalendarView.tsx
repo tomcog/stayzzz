@@ -16,7 +16,8 @@ export function CalendarView({ bookings, onBookingClick }: CalendarViewProps) {
 
   const monthNames = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
-  const getFirstName = (fullName: string) => fullName.trim().split(' ')[0];
+  // guest_name can be null for synced bookings that haven't been named yet
+  const getFirstName = (fullName: string | null | undefined) => fullName?.trim().split(' ')[0] || 'Guest';
   const daysInMonth = (date: Date) => new Date(date.getFullYear(), date.getMonth() + 1, 0).getDate();
   const firstDayOfMonth = (date: Date) => {
     const day = new Date(date.getFullYear(), date.getMonth(), 1).getDay();
