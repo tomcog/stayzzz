@@ -48,7 +48,7 @@ export function buildShareMessage(bookings: Booking[]): string {
   } else {
     body = `Next guest at 1935 E. Andreas is ${formatGuestInfo(upcoming[0])}, followed by ${formatGuestInfo(upcoming[1])}.`;
   }
-  body += ' Latest info at https://stayzzz.vercel.app';
+  body += ' Latest info at https://tomcoggia.com/stayzzz';
 
   return body;
 }
