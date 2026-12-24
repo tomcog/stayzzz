@@ -15,6 +15,9 @@ export default defineConfig(({ mode }) => {
     : {}
 
   return {
+    // Relative, so one build works at the root of its Vercel domain and at
+    // tomcoggia.com/stayzzz/ (proxied by tomcoggia-com's vercel.json).
+    base: './',
     plugins: [
       react(),
       tailwindcss(),
@@ -28,8 +31,8 @@ export default defineConfig(({ mode }) => {
           theme_color: '#ffffff',
           background_color: '#ffffff',
           display: 'standalone',
-          scope: '/',
-          start_url: '/',
+          scope: './',
+          start_url: './',
           icons: [
             {
               src: 'pwa-64x64.png',

@@ -15,7 +15,7 @@ export async function syncVrboCalendar(): Promise<{
   errors: string[];
   feedUids: string[];
 }> {
-  const response = await fetch('/api/vrbo-ical');
+  const response = await fetch(`${import.meta.env.BASE_URL}api/vrbo-ical`);
 
   if (!response.ok) {
     throw new Error(`Failed to fetch VRBO iCal feed: ${response.statusText}`);

@@ -19,7 +19,7 @@ export async function syncAirbnbCalendar(): Promise<{
   feedUids: string[];
 }> {
   // 1. Fetch the iCal feed via serverless proxy
-  const response = await fetch('/api/ical');
+  const response = await fetch(`${import.meta.env.BASE_URL}api/ical`);
 
   if (!response.ok) {
     throw new Error(`Failed to fetch iCal feed: ${response.statusText}`);
